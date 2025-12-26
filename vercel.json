@@ -2,6 +2,7 @@
   "routes": [
     { "src": "/login", "dest": "/auth.html" },
     { "src": "/signup", "dest": "/auth.html" },
+    { "src": "/(.*)\\.(js|css|png|jpg|jpeg|svg|ico)", "dest": "/$1" },
     { "src": "/(.*)", "dest": "/index.html" }
   ]
 }
