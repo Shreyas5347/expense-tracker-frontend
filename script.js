@@ -1,5 +1,5 @@
-const API = ''; // Use relative URLs to work both locally and in production
-// const API = 'https://expense-tracker-1-06mt.onrender.com'; // Production URL fallback if needed
+const API = 'https://expense-tracker-1-06mt.onrender.com'; // Production URL
+// const API = ''; // Use relative URLs to work both locally and in production
 let categoryPieChart, trendChart, categoryBarChart, budgetComparisonChart;
 
 /* =========================
@@ -588,20 +588,13 @@ function showAlert(message, type) {
   }, 3000);
 }
 function handleServerWakeUp(err) {
-  try {
-    if (
-      err.message.includes("Failed to fetch") ||
-      err.message.includes("401") ||
-      err.message.includes("NetworkError")
-    ) {
-      alert("⏳ Server is waking up.\nPlease wait 5–10 seconds and retry.");
-      return true;
-    }
-    return false;
+  if (
+    err.message.includes("Failed to fetch") ||
+    err.message.includes("401") ||
+    err.message.includes("NetworkError")
+  ) {
+    alert("⏳ Server is waking up.\nPlease wait 5–10 seconds and retry.");
+    return true;
   }
-  catch (err) {
-    if (!handleServerWakeUp(err)) {
-      showAlert("Failed to load data", "danger");
-    }
-  }
+  return false;
 }
